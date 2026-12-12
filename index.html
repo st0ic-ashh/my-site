@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav Sharma – B.Tech CS Portfolio</title>
+<meta name="claude:search" content="A single-page portfolio website template for a B.Tech computer science student. Visitors read a short About section, browse grouped skills, look through project cards with tech stacks and links, and find contact details. Clean minimal look with an indigo accent, responsive on phones, with light and dark themes. Similar to a developer resume or personal site.">
+<style>
+:root{
+  --bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#475569;--line:#e2e8f0;
+  --accent:#4f46e5;--accent-ink:#ffffff;--chip:#eef2ff;--chip-text:#3730a3;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020;--surface:#131a2e;--text:#e8ecf6;--muted:#a3adc4;--line:#252e48;
+    --accent:#818cf8;--accent-ink:#0b1020;--chip:#1e2547;--chip-text:#c7d2fe;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020;--surface:#131a2e;--text:#e8ecf6;--muted:#a3adc4;--line:#252e48;
+  --accent:#818cf8;--accent-ink:#0b1020;--chip:#1e2547;--chip-text:#c7d2fe;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{
+  margin:0;background:var(--bg);color:var(--text);line-height:1.65;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--bg);border-bottom:1px solid var(--line);
+}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:700;color:var(--text);letter-spacing:.02em}
+.brand span{color:var(--accent)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--muted);font-size:.95rem}
+nav a:hover{background:var(--chip);color:var(--chip-text);text-decoration:none}
+
+/* Hero */
+.hero{padding:72px 0 56px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.95rem;margin:0 0 8px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 14px}
+.lead{font-size:clamp(1.05rem,2.5vw,1.25rem);color:var(--muted);max-width:620px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;
+  border:1px solid var(--accent);color:var(--accent);
+}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{text-decoration:none;opacity:.9}
+
+/* Sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 24px}
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--accent);margin-top:8px}
+p{margin:0 0 16px}
+
+/* About */
+.about{display:grid;gap:28px;grid-template-columns:1fr}
+.facts{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;
+}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts dt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.facts dd{margin:2px 0 0;font-weight:600}
+
+/* Skills */
+.cards{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 10px;font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--chip);color:var(--chip-text);padding:4px 12px;border-radius:999px;font-size:.88rem;font-weight:500}
+.card p{color:var(--muted);font-size:.97rem}
+.links{display:flex;gap:16px;margin:14px 0 0;font-weight:600;font-size:.95rem}
+
+/* Contact */
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.contact-list a{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--text);
+  word-break:break-word;
+}
+.contact-list a:hover{border-color:var(--accent);text-decoration:none}
+.contact-list small{color:var(--muted)}
+
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+
+@media (min-width:700px){
+  .about{grid-template-columns:1.4fr 1fr;align-items:start}
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:96px 0 72px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  nav a{padding:6px 7px;font-size:.9rem}
+}
+@media print{
+  header,body::before{display:none}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">A<span>S</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">B.Tech Computer Science</p>
+    <h1>Hi, I’m Aarav Sharma.</h1>
+    <p class="lead">I build web apps and small machine-learning tools, and I enjoy turning messy problems into clean, working software.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>I’m a third-year B.Tech student in Computer Science and Engineering. I like data structures, clean code and shipping things people actually use.</p>
+          <p>Outside class I solve problems on coding platforms, contribute to open-source projects and help juniors in our college coding club. I’m currently looking for a summer internship in software development.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Degree</dt><dd>B.Tech, CSE</dd></div>
+          <div><dt>Year</dt><dd>3rd year</dd></div>
+          <div><dt>CGPA</dt><dd>8.5 / 10</dd></div>
+          <div><dt>Interests</dt><dd>Web, ML, DSA</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="cards two">
+        <div class="card">
+          <h3>Languages</h3>
+          <ul class="chips"><li>C++</li><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul>
+        </div>
+        <div class="card">
+          <h3>Web &amp; frameworks</h3>
+          <ul class="chips"><li>HTML &amp; CSS</li><li>React</li><li>Node.js</li><li>Express</li><li>Flask</li></ul>
+        </div>
+        <div class="card">
+          <h3>Tools &amp; databases</h3>
+          <ul class="chips"><li>Git &amp; GitHub</li><li>Linux</li><li>MySQL</li><li>MongoDB</li><li>VS Code</li></ul>
+        </div>
+        <div class="card">
+          <h3>CS fundamentals</h3>
+          <ul class="chips"><li>Data structures</li><li>Algorithms</li><li>OOP</li><li>DBMS</li><li>Operating systems</li><li>Networks</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="cards three">
+        <article class="card">
+          <h3>Campus Connect</h3>
+          <p>A student portal for events, notes sharing and club announcements, with login and role-based access.</p>
+          <ul class="chips"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="links"><a href="https://github.com/yourusername/campus-connect">Code ↗</a><a href="https://example.com">Live ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>StudyBuddy</h3>
+          <p>A study planner that predicts how much time each subject needs, based on past scores and deadlines.</p>
+          <ul class="chips"><li>Python</li><li>Flask</li><li>scikit-learn</li></ul>
+          <div class="links"><a href="https://github.com/yourusername/studybuddy">Code ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>Smart Attendance</h3>
+          <p>Marks classroom attendance automatically using face recognition and exports a daily report.</p>
+          <ul class="chips"><li>Python</li><li>OpenCV</li><li>SQLite</li></ul>
+          <div class="links"><a href="https://github.com/yourusername/smart-attendance">Code ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I’m open to internships, collaborations and good conversations. The best way to reach me is by email.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:aarav.sharma@example.com"><span>Email</span><small>aarav.sharma@example.com</small></a></li>
+        <li><a href="https://github.com/yourusername"><span>GitHub</span><small>github.com/yourusername</small></a></li>
+        <li><a href="https://www.linkedin.com/in/yourusername"><span>LinkedIn</span><small>linkedin.com/in/yourusername</small></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Aarav Sharma. Built with plain HTML and CSS.</div>
+</footer>
+
+</body>
+</html>
